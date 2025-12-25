@@ -14,17 +14,17 @@ Tests specify the behaviour and programming interface to our code. Tests aim to 
 
 ![TDD Emphasises design](images/tdd-emphasises-design.png)
 
-This has a driving force towards three higly desirable design properties: encapsulation, low coupling and abstraction.
+This has a driving force towards three highly desirable design properties: encapsulation, low coupling and abstraction.
 
 ### Encapsulation
 
 Encapsulation means that we understand a software component only in terms of its inputs and outputs, not by its inner workings.
 
-It is as if the implementation of the component has been encapsulated in a thick, opaque plastic resin. We see the connections to the oustide world, but we don't know the secrets of how it works inside.
+It is as if the implementation of the component has been encapsulated in a thick, opaque plastic resin. We see the connections to the outside world, but we don't know the secrets of how it works inside.
 
 ![Encapsulation](images/encapsulation.png)
 
-We see this in real life all the time. We know what our smart phone does; we have no need to know exactly how it works. The same with our car, out kettle and even a wall clock. We understand what they do, and how we are to use them. We don't need to know how they work inside to do that.
+We see this in real life all the time. We know what our smart phone does; we have no need to know exactly how it works. The same with our car, our kettle and even a wall clock. We understand what they do, and how we are to use them. We don't need to know how they work inside to do that.
 
 This gives two major benefits:
 
@@ -33,7 +33,7 @@ This gives two major benefits:
 
 Something with a complex inner working can have the simplest of external connections.
 
-This simplicity of use a goal of all software design, at every granularity. It is critical to breaking down a problem. It _is_ how we break down a problem.
+This simplicity of use is a goal of all software design, at every granularity. It is critical to breaking down a problem. It _is_ how we break down a problem.
 
 ### Decoupling
 
@@ -43,7 +43,7 @@ Coupling refers to how connected something is to other system components. We pre
 
 The deeper that components become intertwined, the harder it is to understand them apart. It is also harder to change one without breaking the other. Such systems are harder to test, harder to maintain and harder to replace with new tech.
 
-The previous diagram shows a decoupled application. Take the SQL database as an example. The details of SQL are hidden from everywhere component except for the database and the data access components. Upgrading the database might need changes to the SQL. But you would not see changes in the application logic, JSON API or the React UI Components. This is an example of _abstracting the database away_ so the we can _decouple layers_.
+The previous diagram shows a decoupled application. Take the SQL database as an example. The details of SQL are hidden from every component except for the database and the data access components. Upgrading the database might need changes to the SQL. But you would not see changes in the application logic, JSON API or the React UI Components. This is an example of _abstracting the database away_ so that we can _decouple layers_.
 
 Decoupling goes hand in hand with abstraction.
 
@@ -81,17 +81,17 @@ No matter if we are using Typescript for the UI code, using Functional Programmi
 
 A key feature of an agile/iterative project is that we cannot know the final design from the beginning. It emerges as we grow out the system.
 
-TDD actively supports us in continuous redesign. The tests lock-in the concepts that must not change - the behaviour, and the calling interfaces - while letting us explore different wyas of achieving that. We can have confidence that our new code isn;t breaking anything we've already done.
+TDD actively supports us in continuous redesign. The tests lock-in the concepts that must not change - the behaviour, and the calling interfaces - while letting us explore different ways of achieving that. We can have confidence that our new code isn't breaking anything we've already done.
 
 This allows us to design in small steps, and re-design as we discover more.
 
 ## Key design techniques
 
-Let's summarise the key technqiues for achieving those design goals.
+Let's summarise the key techniques for achieving those design goals.
 
 ### Encapsulation
 
-Creating encapsulated components is all about _outside-in_ thinking. Instead of imaging how to implement the inner-workings of something, we take a step-back.
+Creating encapsulated components is all about _outside-in_ thinking. Instead of imagining how to implement the inner-workings of something, we take a step-back.
 
 The following questions are key. Imagining ourselves as being our new software components:
 
@@ -99,13 +99,13 @@ The following questions are key. Imagining ourselves as being our new software c
 
 This defines the inputs to our component.
 
-When we place a battleship on the grid, that component needs to be told _where_ to place the ship. It cannot possibly know that - that's onn us! But it _does_ know where all the ships are placed already, so we don't need to tell it that. It can use this information to report back if a ship already exists at our intended location.
+When we place a battleship on the grid, that component needs to be told _where_ to place the ship. It cannot possibly know that - that's on us! But it _does_ know where all the ships are placed already, so we don't need to tell it that. It can use this information to report back if a ship already exists at our intended location.
 
 - What do I need to tell others?
 
 This defines outputs and other lasting effects of our component.
 
-Placing our battleship again, a successful placement will record that a ship has been placed at our location. We may also decide tp inform some other component - say a user interface - that a new ship has just been placed.
+Placing our battleship again, a successful placement will record that a ship has been placed at our location. We may also decide to inform some other component - say a user interface - that a new ship has just been placed.
 
 #### Implementation thinking
 
@@ -129,7 +129,7 @@ In many ways, this should not be controversial. We are simply capturing requirem
 
 ### Abstraction
 
-We can spot abstractions by playing a mind game. What would stay the same if we swap our favourtie implementation for "using a carrier pigeon"?
+We can spot abstractions by playing a mind game. What would stay the same if we swap our favourite implementation for "using a carrier pigeon"?
 
 This might sound strange ...
 
@@ -221,7 +221,7 @@ There are two kinds of complexity in software:
 - Essential complexity, because a problem is hard
 - Accidental complexity, when we make a simple problem needlessly hard
 
-As we learn new languages, patterns and technologies, we are prone to adding accidental complexity. We do things in a conviluted way, perhaps incorrectly applying a pattern from elsewhere.
+As we learn new languages, patterns and technologies, we are prone to adding accidental complexity. We do things in a convoluted way, perhaps incorrectly applying a pattern from elsewhere.
 
 We need to fight accidental complexity. The KISS mnemonic is a reminder to do that.
 

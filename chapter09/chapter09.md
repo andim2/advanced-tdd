@@ -4,7 +4,7 @@ As we grow our system using TDD, we will run into a major problem.
 
 How do we test the code that interacts with external systems?
 
-External systems like payment processors form difficult dependencies to test. How would we test code that sends a pyment of ten pounds to a payment processor, without actually sending ten pounds every time we run the test?
+External systems like payment processors form difficult dependencies to test. How would we test code that sends a payment of ten pounds to a payment processor, without actually sending ten pounds every time we run the test?
 
 ## What are difficult dependencies?
 
@@ -12,7 +12,7 @@ Here's a common testing nightmare: code that talks to the production database an
 
 ![Difficult Dependency](images/example-difficult-dependency.png)
 
-The code we want to test directly accesses the live customer database and the third-party payment service. Anything our test does will affect both of those! It's only a test - we don;t want to add a test customer into live. We _really_ don't want to pay on each test run!
+The code we want to test directly accesses the live customer database and the third-party payment service. Anything our test does will affect both of those! It's only a test - we don't want to add a test customer into live. We _really_ don't want to pay on each test run!
 
 ### It's a problem of control
 
@@ -128,7 +128,7 @@ In both cases we use two techniques:
 
 These are two sides of the same coin. Let's describe them briefly.
 
-#### Dependency Inversion Pricniple (DIP)
+#### Dependency Inversion Principle (DIP)
 
 In our example, `loadUserProfile` directly depends on a function `queryDatabase` to do its job.
 
@@ -154,7 +154,7 @@ In either case, we have a piece of logic `fetchUserProfile` which will use Depen
 
 #### Object Oriented Dependency Inversion
 
-In this OO version, our component is an object `UserProfiles`. Method `fetchUserProfile(id)` will call out to our chosed data source to get facts about a user. It will use those to create a `UserProfile` struct.
+In this OO version, our component is an object `UserProfiles`. Method `fetchUserProfile(id)` will call out to our chosen data source to get facts about a user. It will use those to create a `UserProfile` struct.
 
 We apply Dependency Inversion by introducing the interface `DatabaseQuery`. Our `UserProfiles` object will keep a reference to some implementation of this interface. Our logic will call that, instead of directly calling the real database.
 
@@ -229,12 +229,12 @@ See this version of code run in [this playground](https://goplay.tools/snippet/F
 
 This approach uses function currying and closures.
 
-- function `fetchUserProfile(id) will close over a supplied refernce to a `queryDatabase` function
+- function `fetchUserProfile(id) will close over a supplied reference to a `queryDatabase` function
 - Our code calls the supplied function reference to get data
 - Our logic uses this returned data, unaware of exactly where it came from
 - At run time, we create this closure with the dependency we want to use
 
-We still use Dependency Inversion and Dependency Injection. They just use different technqiues at the syntax level.
+We still use Dependency Inversion and Dependency Injection. They just use different techniques at the syntax level.
 
 ```golang
 package main
@@ -253,7 +253,7 @@ func createFetchProfileFunction(queryDatabase func(string, int) []string) func(i
 	return func(id int) UserProfile {
 		query := "SELECT name, favouriteFood FROM Profiles WHERE id = ?"
 
-        // calls whatever function we passed in ... we don;t know, here, what exactly gets called
+        // calls whatever function we passed in ... we don't know, here, what exactly gets called
 		// This is the Dependency Inversion at work
 		// This code does not depend on the details of which exact function is called
 		// It depends on the abstraction - the fact that some function will get called
@@ -298,7 +298,7 @@ If we invert the dependencies on _every_ external system, we end up with an arch
 
 ![Hexagonal Architecture overview](images/hexarch.png)
 
-Hexgonal Architecture features two distinct layers:
+Hexagonal Architecture features two distinct layers:
 
 - **Domain** Our model of the problem our application solves. Called Application(core) in the graphic
 - **Adapters** Connect our domain model components to the outside world

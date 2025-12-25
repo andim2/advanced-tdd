@@ -26,7 +26,7 @@ A happy path means the simplest example of the software being used successfully.
 
 We can look at a shopping basket example.
 
-We want calculate the total price of items in a shopping basket. The simplest happy path to check is that a basket with one item. The total must be the price of that item.
+We want to calculate the total price of items in a shopping basket. The simplest happy path to check is a basket with one item. The total must be the price of that item.
 
 Our test is then:
 
@@ -69,7 +69,7 @@ But after our first happy path, what next?
 
 In theory, we can write tests in any order, implement the code in any order, and clean up during the refactor steps.
 
-In practice, adopting a structured appraoch can help us.
+In practice, adopting a structured approach can help us.
 
 ### Coding ZOMBIES
 
@@ -156,7 +156,7 @@ A core part of keeping software simple is to _amplify the essential, hide the ir
 
 What could we hide above?
 
-- We could make basket create its own 'addition engine' with usable default setings
+- We could make basket create its own 'addition engine' with usable default settings
 - If we continued with the `ItemProvider` approach, we could pass only that in to a 'constructor' method
 - We could simplify the name of `FetchAndAddNextItem` to `NextItem`
 - `NextItem` could do its own check for more items
@@ -242,7 +242,7 @@ Writing tests for exceptional behaviours - and the code that handles them - is a
 
 ### Observation: More specific tests, more general code
 
-Working iteratively and traingulating detailed behaviour leads to a counter-intuitive result.
+Working iteratively and triangulating detailed behaviour leads to a counter-intuitive result.
 
 At the start, our tests are very general, and our implementation is very specific.
 
@@ -292,9 +292,9 @@ Tests will only change for two reasons:
 
 Both are valid reasons. They need care though.
 
-We want to keep working in small steps, keeping our code working. We avoiding long periods with the code not building and tests not passing.
+We want to keep working in small steps, keeping our code working. We avoid long periods with the code not building and tests not passing.
 
-The safest way is to duplicate the existing tests, then adjust the duplicates to match wither the new behaviour, or the new interface.
+The safest way is to duplicate the existing tests, then adjust the duplicates to match either the new behaviour, or the new interface.
 
 The trick is to keep the old tests working as we build out the new capability, one test at a time.
 

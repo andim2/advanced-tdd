@@ -24,7 +24,7 @@ A TDD cycle follows the same three steps:
 
 A TDD cycle always starts by adding a single failing test to our suite of passing tests.
 
-We build up tests in TDD. As we add new tests, we don;t delete the old ones (normally). We allow the tests to grow into a _regression test suite_. We run these tests frequently. This provides fast feedback if a future change breaks earlier desired behaviour.
+We build up tests in TDD. As we add new tests, we don't delete the old ones (normally). We allow the tests to grow into a _regression test suite_. We run these tests frequently. This provides fast feedback if a future change breaks earlier desired behaviour.
 
 > Regression tests are part of TDD magic giving very low defect rates
 
@@ -59,19 +59,19 @@ So why is this better than just scrapping TDD and getting on with it?
 
 The answer is twofold.
 
-Our tests are _shorter_. They are few lines of code, giving us a better chance of visually reviewing them
+Our tests are _shorter_. They are few lines of code, giving us a better chance of visually reviewing them.
 
 Our tests are _at a higher level of abstraction_. Imagine writing a test for a complex visual processing function:
 
 ```golang
-func extractNameFromImage( toExaming Image ) string {
+func extractNameFromImage( toExamine Image ) string {
     // ... complicated stuff goes here
 }
 ```
 
-The function has a simple programming interface: image in, name out. The implementaion will make us weep in all its complexity.
+The function has a simple programming interface: image in, name out. The implementation will make us weep in all its complexity.
 
-The test code, is equally simple. We create some image data with a name in it, call the function, check that the name comes out as a string. Done.
+The test code is equally simple. We create some image data with a name in it, call the function, check that the name comes out as a string. Done.
 
 It is far easier to visually review the test than to visually review the image analysis code.
 
@@ -91,7 +91,7 @@ This gives us some confidence that the test will be capable of detecting genuine
 
 ### What happens if the failing test passes first time?
 
-This generally indicates that code already exists ti handle this case. Typically, after a few tests, the resulting code can be quite generalised. It will likely handle new values. This is ok.
+This generally indicates that code already exists to handle this case. Typically, after a few tests, the resulting code can be quite generalised. It will likely handle new values. This is ok.
 
 This gives us two amber flags:
 
@@ -140,18 +140,18 @@ Green phase is where we work with the production code.
 We modify the production code using three guidelines:
 
 - Make the current test pass, do not over-generalise
-- Make the minumum change possible
+- Make the minimum change possible
 - Make it quick and dirty
 
 ### Don't go beyond the test
 
-The first point is important and difficult in practice. the temptation is to go ahead of the test, and extra code to generalise. If our test shows that we can add up one number, we might try to make that pass with code that can add up two.
+The first point is important and difficult in practice. the temptation is to go ahead of the test, and add extra code to generalise. If our test shows that we can add up one number, we might try to make that pass with code that can add up two.
 
 This is no longer _test-driven_ development at that point. It is back to POUTing again. We cannot expect the TDD benefits if we are not using it.
 
 > TDD: No production code without a failing test
 
-In the thought experiment above, we had one failing test. But we wrote code that would satisfy two tests at least. That's where the basic defects creep in. Off by one errors. Wrong inqualities. Wrong method called. Data overwritten. Objects left in inconsistent states.
+In the thought experiment above, we had one failing test. But we wrote code that would satisfy two tests at least. That's where the basic defects creep in. Off by one errors. Wrong inequalities. Wrong method called. Data overwritten. Objects left in inconsistent states.
 
 All those can happen because we do not have any test coverage of the generalised code yet. If we get it wrong, that mistake will not be discovered at this time.
 
@@ -211,19 +211,19 @@ It's important to remember that our test code needs to be treated with the same 
 
 ### Refactoring primer
 
-The best resources to leran more are:
+The best resources to learn more are:
 
 - [Refactoring Guru](https://refactoring.guru/refactoring)
 - [Refactoring, Fowler](https://learning.oreilly.com/library/view/refactoring-improving-the/9780134757681/)
 - [Code Smells](https://refactoring.guru/refactoring/smells)
 
-These resources show the step-by=step nature of iteratively improving our code.
+These resources show the step-by-step nature of iteratively improving our code.
 
-We look for a 'smell' - an inidcator that improvement may be possible. We then apply one or more refactoring recipes to change the structure of our code, without changing what it does.
+We look for a 'smell' - an indicator that improvement may be possible. We then apply one or more refactoring recipes to change the structure of our code, without changing what it does.
 
 When we're happy, we stop.
 
-As a simply example, suppose we wrote quick and dirty code like this:
+As a simple example, suppose we wrote quick and dirty code like this:
 
 ```golang
 if jobType == "developer" && age >= 18 and mood == "mind blown" {
@@ -231,7 +231,7 @@ if jobType == "developer" && age >= 18 and mood == "mind blown" {
 }
 ```
 
-we could perhaps recognise that complex conditional as being the test for "unhappyAdultDeveloper", so we could extract the conditions into a function:
+We could perhaps recognise that complex conditional as being the test for "unhappyAdultDeveloper", so we could extract the conditions into a function:
 
 ```golang
 func isUnhappyAdultDeveloper(jobType string, age int, mood string ) bool {
@@ -275,7 +275,7 @@ One of the major causes of subtle bugs starts with duplicated code. Duplication 
 
 That's ok at this point.
 
-SOmetime later, the two code blocks get separated from each other so you cannot see them on screen together. A new feature - or defect report - means that the original code block needs to change.
+Sometime later, the two code blocks get separated from each other so you cannot see them on screen together. A new feature - or defect report - means that the original code block needs to change.
 
 The bug happens when we only find and change _one_ of the two duplicate blocks.
 
@@ -283,7 +283,7 @@ Future behaviour is riddled with subtle bugs. Sometimes the system works fine, a
 
 Ugh.
 
-Pretty much all languages give us tools to avoid copy-paste code. That can be a simple as extracting a method or function containing the code block (see [Extract Method](https://refactoring.guru/extract-method) ).
+Pretty much all languages give us tools to avoid copy-paste code. That can be as simple as extracting a method or function containing the code block (see [Extract Method](https://refactoring.guru/extract-method) ).
 
 ##### Beware similar, yet not duplicated code
 
@@ -306,12 +306,12 @@ Test code should be DAMP. Duplicated code is actively encouraged in tests - to a
 
 Why?
 
-The most important part of a test is to have a compact block of code that immediately reveals what the Arrange, Act and Assert sections do. We want the details of setup, use and expectations all in pur line of sight.
+The most important part of a test is to have a compact block of code that immediately reveals what the Arrange, Act and Assert sections do. We want the details of setup, use and expectations all in our line of sight.
 
 This is a balancing act. The needs of production code and tests are shaped by different drivers:
 
 - Production code: Prefer avoiding subtle bugs caused by duplication
-- Test code: Prefer immediate grasp of the test/ specification conditions
+- Test code: Prefer immediate grasp of the test/specification conditions
 
 ##### Taming test duplication
 
@@ -326,9 +326,9 @@ For production code that is highly configurable, we force a single test to have 
 
 We may then also decide to use a common, extracted method to setup for that configuration.
 
-The second option can be simpler. That is to extract the commonality in the Arrange sections into private methods in the test. Their name can start with **given** - for example, `givenNineShipsPlaced()`. This method would create a Battelships grid and place nine ships on it, in "well known" locations.
+The second option can be simpler. That is to extract the commonality in the Arrange sections into private methods in the test. Their name can start with **given** - for example, `givenNineShipsPlaced()`. This method would create a Battleships grid and place nine ships on it, in "well known" locations.
 
-Overall, prioritise clarity of tests. Use either techniuq, or none at all, to get the best readability. Experiment with a few options, and revert if an approach does not improve matters.
+Overall, prioritise clarity of tests. Use either technique, or none at all, to get the best readability. Experiment with a few options, and revert if an approach does not improve matters.
 
 ### It is ok to not refactor - sometimes
 
@@ -344,15 +344,15 @@ But usually, you should. Code rots quickly. Like in an overgrown garden, the lon
 
 ### The scope of the refactor is up to you
 
-From time to time, you will want see an poortunity to do a lrge-scale refactor of code. You might extract entire classes, replace a module or something equally large. Maybe larger.
+From time to time, you will want see an opportunity to do a large-scale refactor of code. You might extract entire classes, replace a module or something equally large. Maybe larger.
 
 This is actively encouraged.
 
-The goal is to keep our code readable, testable and composable. We want to create the right abstractions in our code, so that the code tells the story of the problem it is solving/
+The goal is to keep our code readable, testable and composable. We want to create the right abstractions in our code, so that the code tells the story of the problem it is solving.
 
 > Emphasise what problem is being solved, not how
 >
-> Hide implemntation details with encapsulation and abstraction
+> Hide implementation details with encapsulation and abstraction
 
 At the end of the refactor phase, we have completed our TDD cycle. Which means we can move on to the next one. Yay! All the way until we're made redundant or die. But don't let that put you off.
 
@@ -365,9 +365,9 @@ Review your test code and production code from the previous chapter - to Place a
 - Can you improve any names to clarify them?
 - Are there any refactoring steps (eg introduce explaining variable) that would clarify the test?
 - Is there any unnecessary complexity in the production code you can remove?
-- Is there are untested behaviour in the code? If so, remove it
+- Is there untested behaviour in the code? If so, remove it
 
-This exercise is to apply the Refactor phase to the Reg-Green phases we completed last chapter.
+This exercise is to apply the Refactor phase to the Red-Green phases we completed last chapter.
 
 It's ok if you decide the result was 'good enough'. Just remember that we continuously review and improve code in every future RGR cycle.
 

@@ -6,7 +6,7 @@ But what is a software component?
 
 ## Examples of software components
 
-Before attempting a definition, let's look at some examples. As we do, consider that the _purpose_ of a component is to be a building block. Each one should help us build bigger programs out of smaller blocks. This is basic [computational thinking](https://www.bbc.co.uk/bitesize/topics/z7tp34j)
+Before attempting a definition, let's look at some examples. As we do, consider that the _purpose_ of a component is to be a building block. Each one should help us build bigger programs out of smaller blocks. This is basic [computational thinking](https://www.bbc.co.uk/bitesize/topics/z7tp34j).
 
 ### Function
 
@@ -21,7 +21,7 @@ func join( first string, second string) string {
 Notice that, while simple:
 
 - This provides us with a higher-level behaviour than is available from the core language. We have _extended the language_
-- It provides an _abstraction_. We pass in some strings and out comes our answer, without us having to deal with that logic directly.
+- It provides an _abstraction_. We pass in some strings and out comes our answer, without us having to deal with that logic directly
 - It _encapsulates_ the logic. The knowledge is stored in one place
 
 ### Method on an object instance
@@ -36,7 +36,7 @@ func (s *BetterString) join (textToJoin string) {
 }
 ```
 
-Here, we have created a struct called `BetterString`, and added a method `join()`. It will join the second string onto the current value stored, using a dash as a connector. The same behaviour as our previous function (mostly - can you spot the difference?)
+Here, we have created a struct called `BetterString`, and added a method `join()`. It will join the second string onto the current value stored, using a dash as a connector. The same behaviour as our previous function (mostly - can you spot the difference?).
 
 This shows an alternative _programming interface_ for our behaviour. Deciding to create a function or a method on a struct as the way we package up a behaviour is part of software design.
 
@@ -122,7 +122,7 @@ Systems are fractal. A complex system is made from interacting subsystems. They 
 
 ## TDD and software components
 
-TDD is a perfect pairing with software components. Components themselves are they key to computational thinking and building complex systems. Especially as complex behaviour emerges during the iterative nature of an agile project.
+TDD is a perfect pairing with software components. Components themselves are the key to computational thinking and building complex systems. Especially as complex behaviour emerges during the iterative nature of an agile project.
 
 TDD allows us to focus on specifying the outside of a component: the desired behaviour and programming interface. It says nothing about the inside of that component. We can implement it however we like.
 

@@ -7,7 +7,7 @@ Being agile means having software that is:
 - Always releasable to an end user, delivering value
 - Always safe and straightforward to change
 
-As we have seen, TDD helps us write code in small chunks, with the safety net of fast-runnning tests. This helps us deliver small chunks of value, that are known to work. The tests allow us to integrate work from different contributors, and have confidence that the whole system remains working.
+As we have seen, TDD helps us write code in small chunks, with the safety net of fast-running tests. This helps us deliver small chunks of value, that are known to work. The tests allow us to integrate work from different contributors, and have confidence that the whole system remains working.
 
 Having automation of testing allows for Continuous Integration, keeping the whole team on the same page. Adding automation for deployment and infrastructure enables Continuous Delivery. This is the Gold Standard where we can ship code continuously, delivering value multiple times per day.
 
@@ -66,7 +66,7 @@ After that, we need to get busy fixing. It can be good to mob on this as a whole
 
 There are two good options:
 
-- Short time to forward fix: identufy the fault, fix it, integrate/test/push
+- Short time to forward fix: identify the fault, fix it, integrate/test/push
 - Revert the change. Get it out of the main codebase and back on to your machine for investigation
 
 Both ways work. Remember the goal is to unblock the team quickly. The safe option is to revert the change. That unblocks the team quickly.
@@ -92,7 +92,7 @@ Sometimes, we will break the build due to an oversight. Get the build back worki
 
 This is worth experimenting with: Test and commit or revert.
 
-Have a look at the orignal article [Test & commit || Revert](https://medium.com/@kentbeck_7670/test-commit-revert-870bbd756864).
+Have a look at the original article [Test & commit || Revert](https://medium.com/@kentbeck_7670/test-commit-revert-870bbd756864).
 
 It seems impractical - maybe it is - but this will hone your skills in working in tiny batches of work, with little waste.
 
@@ -124,7 +124,7 @@ But we can weaken this, if it suits needs:
 
 - Staging: commit to blue/green awaiting live
 - Progressive rollout: commit to small percentage of users live, then expand
-- Quality Control Step: commit to a staging envirnoment, not live, for further testing
+- Quality Control Step: commit to a staging environment, not live, for further testing
 - Scheduled: deploy a release branch to live at slower intervals
   -- good for formal/regulated environments
 
@@ -135,7 +135,7 @@ In all cases, working so that we _could_ do Gold Standard CI/CD will allow us to
 Two excellent books cover these wider aspects of "how do we get stuff delivered to users":
 
 - [Modern Software Engineering](https://learning.oreilly.com/library/view/-/9780137314942/), Dave Farley
-- [Continuous Delivery](https://learning.oreilly.com/library/view/-/9780321670250/), Jez Humble and Dave farley
+- [Continuous Delivery](https://learning.oreilly.com/library/view/-/9780321670250/), Jez Humble and Dave Farley
 
 Some short articles that are useful:
 

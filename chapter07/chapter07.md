@@ -30,7 +30,7 @@ That leads to test-first being abandoned in favour of code-and-fix-then-test. It
 
 The goal in TDD is to have tests that run quickly enough that we will run them often. As we saw in the previous chapter, this is often several times _as we write a single test/production code pair_.
 
-A single test should be so trivially fast that ity could be run by the IDE automatically.
+A single test should be so trivially fast that it could be run by the IDE automatically.
 
 How fast are we talking? Milliseconds, typically.
 
@@ -38,7 +38,7 @@ We often encounter a slow (1-2 second) 'warm up' time when we run a test suite. 
 
 > Tests run in milliseconds. This is a game changer
 
-The whole test suite must be run before each commit to main trunk. This will only happen if the test suite as a whole is fast enough to not be annoying. This can take several seconds to low minutes. Anything slower again means commits to main will happen untested. Whenever we try to fight human nature, we will lose
+The whole test suite must be run before each commit to main trunk. This will only happen if the test suite as a whole is fast enough to not be annoying. This can take several seconds to low minutes. Anything slower again means commits to main will happen untested. Whenever we try to fight human nature, we will lose.
 
 > Don't fight human nature - Fix the system
 
@@ -54,7 +54,7 @@ If we find that we can only run tests in a certain order, this is telling us som
 
 ### Repeatable
 
-Test results must be consistent to be useful
+Test results must be consistent to be useful.
 
 If we run a test multiple times, without changing any code, it must return the same result every time.
 
@@ -172,7 +172,7 @@ Common causes are:
 - System clock (ie the time now)
 - External systems with memory - databases, web services and more
 - Data races - failures to synchronise concurrent programs correctly
-- Selenium of old, which has the world's flakiets browser driver
+- Selenium of old, which has the world's flakiest browser driver
 
 We can solve non-determinism due to random sources, the system clock and externally stored data by using Test Doubles. These need a bit of software design magic, so we will describe these in a later chapter.
 
@@ -182,7 +182,7 @@ Failures such as incorrect concurrent programming simply have to be identified a
 
 ## Self-validating: When causes false positives?
 
-You will see tests that either have their Assert section either missing or broken.
+You will see tests that have their Assert section either missing or broken.
 
 - Assert missing - nothing is checked
 - Assert carelessly copy-pasted and not modified to the new expectation
@@ -190,7 +190,7 @@ You will see tests that either have their Assert section either missing or broke
 - Act step had code in it, so the test was in effect testing itself
 - Act step ran some dead code
 
-Having a missing assert seems weird until you work on a dysfunctional project. Political forces pressurise you into "getting all tests green by close of play" and making the tests lie can be an attractive option. Needless to see, we don;t recommend this. But we have seen it done by other (lower-cost) consultancies. Let's be better.
+Having a missing assert seems weird until you work on a dysfunctional project. Political forces pressurise you into "getting all tests green by close of play" and making the tests lie can be an attractive option. Needless to see, we don't recommend this. But we have seen it done by other (lower-cost) consultancies. Let's be better.
 
 > Don't worry, dear reader: you _will_ work on a dysfunctional project or two in this industry ...
 

@@ -20,7 +20,7 @@ Here are ten common problems that will Torpedo your TDD.
 "These tests are huuuuuge - hundreds of lines!"
 
 - Reason: A single test is testing too much.
-- Symptom: Complex Arrange section, Multiple Act steps per test,Many Asserts per test
+- Symptom: Complex Arrange section, Multiple Act steps per test, Many Asserts per test
 - Solution: Split tests to test only one thing
 - Solution: Consider parameterised tests or extracting helper functions to reduce duplicated code in the tests. But DAMP tests are generally better.
 
@@ -82,7 +82,7 @@ Testing one thing _can_ use a custom assert to check several related results. A 
 "You have to use the script to run the tests, else they fail!"
 
 - Reason: The tests are coupled by some shared state
-- Symptom: Test pass when run in order, but fail when run out of order
+- Symptom: Tests pass when run in order, but fail when run out of order
 - Solution: either (a) Remove that shared state, or (b) Make each test explicitly build up any required initial state
 
 ## 10 It's not possible to write a test

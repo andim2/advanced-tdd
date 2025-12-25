@@ -49,7 +49,7 @@ In TDD, we start by writing a test to form an executable specification. These te
 
 Just to emphasise how test-first TDD is, the first thing we will do is to fail a test because we don't even have a Go project yet.
 
-We start by creating a a Go language empty unit test.
+We start by creating a Go language empty unit test.
 
 The first things we need to do are:
 
@@ -119,12 +119,12 @@ ok  	battleships	0.274s	coverage: [no statements]
 
 We have successfully test-driven creating a project!
 
-We have followed one cycle of 'Red, Green, Refactor', which will will discuss in detail next chapter. But for now, we've got a basic _rhythm_ of TDD down:
+We have followed one cycle of 'Red, Green, Refactor', which we will discuss in detail next chapter. But for now, we've got a basic _rhythm_ of TDD down:
 
 - Write a failing test
 - Write just enough code to make the test pass
 
-In this case, our test failure was "cannot run a test due to missing Go module" and the minimal fix was "make a Go module"
+In this case, our test failure was "cannot run a test due to missing Go module" and the minimal fix was "make a Go module".
 
 ## Fleshing out our test: specifying behaviour and programming interface
 
@@ -162,7 +162,7 @@ By this we mean deciding how this piece of behaviour should be packaged up. How 
 
 As this is the very first behavioural test, we need to pick a programming paradigm as well:
 
-- Proedural: Good for small apps
+- Procedural: Good for small apps
 - Object Oriented: Good at splitting up code into concepts
 - Functional: Good at splitting up code along data flows
 
@@ -206,7 +206,7 @@ We've added line 7, which calls a free-standing function called NewGrid() that t
 
 Already, TDD is driving us forward. There is a test failure - this code does not compile. The function NewGrid does not exist yet.
 
-Let's fix that by adding a new file main.go, and writing the skelton of that function:
+Let's fix that by adding a new file main.go, and writing the skeleton of that function:
 
 ```golang
 package main
@@ -234,7 +234,7 @@ We still have a failing test at this point. The compiler points out that:
 
 But that's progress toward our goal in a micro-iteration
 
-> TDD is _really_ agile. It works on rapid feedback over many suvh micro-iterations
+> TDD is _really_ agile. It works on rapid feedback over many such micro-iterations
 
 ### Review and possibly improve our work
 
@@ -257,13 +257,13 @@ We have some design work to do here:
 
 It makes sense to use a method on `struct Grid` that will change the Grid to include the new ship. A sensible name is `PlaceShip` for that method.
 
-What does `PlaceShip()` need to know from us to do its job? As a method, it already knows about what's on the Grid at present, so we don;t need to tell it that. But it must be told where to place the ship - it cannot read our minds about that!
+What does `PlaceShip()` need to know from us to do its job? As a method, it already knows about what's on the Grid at present, so we don't need to tell it that. But it must be told where to place the ship - it cannot read our minds about that!
 
 We need to specify a location, and pass that location into the method call.
 
 That's not as obvious as it seems, as we need another design decision here.
 
-> who knew that writing code needing _so many_ design decisions?
+> who knew that writing code is needing _so many_ design decisions?
 
 ### Representing the location of the ship
 
@@ -279,7 +279,7 @@ Sensible options (and a few less sensible) include:
 - _Three Little Words_ style, like "dog, banana"
 - OS map grid reference (...I mean...it works for maps, right?)
 
-The last two seem mad. But that's just me. Maybe you see utility in them. Maybe a future requirement you know is coming up would make them attractive?
+The last two seem mad. But that's just me. Maybe you see utility in them. Maybe a future requirement you know is coming up which would make them attractive?
 
 The point here is that _any_ of these would be a valid _programming interface_ for our "place a ship on the grid" behaviour.
 
@@ -421,7 +421,7 @@ Do we really care about any of that?
 
 The point of our executable specification is to define our programming interface, and this one is bad.
 
-The code in our tests is the first working example of our production code being used. Don;t think of this as "test code". Think of it as it really is: this is how everyone will access your component, forevermore.
+The code in our tests is the first working example of our production code being used. Don't think of this as "test code". Think of it as it really is: this is how everyone will access your component, forevermore.
 
 > If ever there was a time for an "Are you sure?" dialog box, this would be it!
 
@@ -487,19 +487,19 @@ On balance, this 'good' test is forcing us to take too big a step forward. We wa
 
 But here, it feels like the development step is too much.
 
-Is there are half-way house?
+Is there a half-way house?
 
 ### Private data, public getter?
 
 A useful compromise is to add a method that is useful to the test only.
 
-That itself involves some nuance. We could, of course, keep using the 2D array, keep it private, and a a "getter". So the argument goes, this has "encapsulated" the 2D array. Nonsense and utter rubbish. No it hasn't. Not even slightly. It fully exposes the 2D array.
+That itself involves some nuance. We could, of course, keep using the 2D array, keep it private, and a "getter". So the argument goes, this has "encapsulated" the 2D array. Nonsense and utter rubbish. No it hasn't. Not even slightly. It fully exposes the 2D array.
 
 What happens - with numbing inevitability - is some enterprising future programmer will use the "test-only" getter to write some spaghetti code. Technically, using the code smell of [Feature Envy](https://refactoring.guru/smells/feature-envy)
 
 At this point, we've lost control of our encapsulation. We've lost control of any design constraints on our programming interface.
 
-Add ing a getter for test is not the ideal half-way house.
+Adding a getter for test is not the ideal half-way house.
 
 The compromise is to provide a limited form of access with less potential for damage than exposing internals: the dipstick method.
 
@@ -552,7 +552,7 @@ Maybe.
 
 Such a workflow is called **scaffolding**, like on a building site. Once the building can stand unaided, the scaffolding is removed. It is part of the construction process, not part of the building.
 
-At others times, we may find that the dipstick method becomes useful as a private helper in our production code. Then, it makes sense to leave it in permanently.
+At other times, we may find that the dipstick method becomes useful as a private helper in our production code. Then, it makes sense to leave it in permanently.
 
 The trick is to _wait and see_. As part of a future refactoring step, we retain the option to remove dipstick methods. But it is too early to make that decision now.
 
@@ -617,7 +617,7 @@ What are some options?
 
 ### Options to implement our data storage for ships
 
-We can, of course, represent a Grid using the most grid-like structure available in Go. A two-dimensional array. One dimensions represents rows. the other columns. It doesn't really matter which way round they go so long as we are consistent.
+We can, of course, represent a Grid using the most grid-like structure available in Go. A two-dimensional array. One dimension represents rows. the other columns. It doesn't really matter which way round they go so long as we are consistent.
 
 This represents the play area as a fixed number of locations (array elements) which can represent our data.
 
@@ -638,7 +638,7 @@ But that's not the only game in town. Some other reasonable options are:
 
 - A `uint64` treated as 64 separate bits as a bit field. 1 for ship, 0 for empty. This simplifies the game win detection by being a simple check for zero.
 - A linear array of 49 elements, instead of a 2D array
-- A hash map where they key is based on the location coordinates
+- A hash map where the key is based on the location coordinates
 - A slice of `type coordinates struct`. Each ship still unsunk has a coordinate pair like (2,3) placed into this slice
 
 You can see some of these options as branches in the accompanying example code.

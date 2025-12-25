@@ -6,7 +6,7 @@ Using Dependency Inversion allows us to _replace_ the real dependencies with _fa
 
 When we execute our application logic, we are only concerned with what _that piece_ of logic does. It will contain some process that acts on inputs, and produces observable outputs. This logic is independent of the sources of input, or the targets for output.
 
-A process to produce a report on some user information works the same way no matter where the user data comes from. Perahps from a database, or a file. Maybe it was manually typed in. It doesn't matter. The report generation logic does its thing and produces an output.
+A process to produce a report on some user information works the same way no matter where the user data comes from. Perhaps from a database, or a file. Maybe it was manually typed in. It doesn't matter. The report generation logic does its thing and produces an output.
 
 Our tests can take advantage of this design-level thinking.
 
@@ -41,7 +41,7 @@ _Stubs simulate an input source of data or events_
 
 ![Stub arrangement](images/stubbing-clock.png)
 
-We can think of our code under test as a process with inputs and outputs. These can be data that enters or leaves the process. Data can be an input to the process, such as user information pulled from a database. Or the input can be an event, such as be an HTTP POST request, with a payload of data.
+We can think of our code under test as a process with inputs and outputs. These can be data that enters or leaves the process. Data can be an input to the process, such as user information pulled from a database. Or the input can be an event, such as an HTTP POST request, with a payload of data.
 
 Our component under test essentially runs some process to act on this input. It is that action that we wish to test.
 
@@ -51,9 +51,9 @@ Using [Dependency Inversion/Injection](https://github.com/bjssacademy/advanced-t
 
 A **stub** simulates an input source. It conforms to the programming interface of the input source, and simulates it for the test. A stub database, for example, can simulate what a database would do if queried for some user information.
 
-Our test code will create a stub and inject the stub in to the component under test. The Arrange section can configure the stub, if need be. The Assert section can be written in the light of knowing what the stub will return.
+Our test code will create a stub and inject the stub into the component under test. The Arrange section can configure the stub, if need be. The Assert section can be written in the light of knowing what the stub will return.
 
-Our production code uses the same component code unchaged. But we inject a real version of the dependency we stubbed out.
+Our production code uses the same component code unchanged. But we inject a real version of the dependency we stubbed out.
 
 This gives us a major advantage: the code we tested _does not change_ when we use it in production. The tests remain valid. Only the input source is changed - and we test that code separately.
 
@@ -263,7 +263,7 @@ func TestPMBeforeNoon(t *testing.T) {
 
 We run the test and it fails. We have two issues to resolve:
 
-- The Stub only ever returns a time that is in the morning. It cannot be used as-is to test PM behaviour
+- The stub only ever returns a time that is in the morning. It cannot be used as-is to test PM behaviour
 - `amOrPm()` has no logic to return "PM" yet
 
 Let's make the stub more capable:
@@ -491,7 +491,7 @@ Used wisely, mocking/assertion libraries can save a lot of time. They also provi
 
 ## Other kinds of Test Doubles
 
-Other kinds of test double exist
+Other kinds of test doubles exist
 
 - **Fake** is an advanced stub that simulates behaviour of the real component. An example would be an in-memory database that stores data and executes queries properly against that data.
 - **Spy** wraps a real component and can record interactions/modify data
@@ -502,7 +502,7 @@ Spies are basically Mocks, but with a pass-through to the target service. As a r
 
 ## Caveats with test doubles
 
-There are some gotchas to watch out for when using test doubles
+There are some gotchas to watch out for when using test doubles.
 
 ### Be careful of mocking what you do not own
 
