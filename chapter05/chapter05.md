@@ -51,7 +51,7 @@ We saw the red phase in detail in the previous chapter. Working in micro-iterati
 
 It's not often that we rave about failure in software development, is it? Why do we build-in a failure phase into TDD?
 
-The idea behind this is linked to a conondrum: if we must write a test before we write code - _who tests the test?_
+The idea behind this is linked to a conundrum: if we must write a test before we write code - _who tests the test?_
 
 Nobody tests the test. The test is written in the same way as we would write code without tests. We trust our skills to get it right.
 

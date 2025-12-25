@@ -75,7 +75,7 @@ This is an abstraction of the problem. So long as we have those concepts availab
 
 It's important to note that these concepts are important in every programming paradigm, every problem domain and across every language.
 
-No matter if we are using Typescript for the UI code, using Functional Programming in Haskell, Object Oriented programming in C#, Procedural programming in C, we will want our designs to conform.
+No matter if we are using TypeScript for the UI code, using Functional Programming in Haskell, Object Oriented programming in C#, Procedural programming in C, we will want our designs to conform.
 
 ## Continuous design
 

@@ -611,7 +611,7 @@ What the rest of the code sees is our interface. That interface maintains a cont
 
 > A contract is a strong promise to the callers of this code
 
-Behind this contract, we can fulfil the promise any way we like.
+Behind this contract, we can fulfill the promise any way we like.
 
 What are some options?
 
@@ -643,7 +643,7 @@ But that's not the only game in town. Some other reasonable options are:
 
 You can see some of these options as branches in the accompanying example code.
 
-> **any** implementation can be chosen, because **all** fulfil the interface contract
+> **any** implementation can be chosen, because **all** fulfill the interface contract
 
 ### Exercise for the interested (or otherwise coerced) reader
 
