@@ -481,7 +481,7 @@ FAIL
 
 ### Using a Mocking framework
 
-You'll doubtless notice that we made a lot of boilerplate code for our mock. It seems like a routine kind of thing that ought to be automated.
+You'll doubtlessly notice that we made a lot of boilerplate code for our mock. It seems like a routine kind of thing that ought to be automated.
 
 Go, like most languages, has libraries that will auto-generate mocks for us. One example is [Testify](https://github.com/stretchr/testify), which _also_ provides a nicer way to write assertions. Worth a look. Others are available.
 
