@@ -158,7 +158,7 @@ In this OO version, our component is an object `UserProfiles`. Method `fetchUser
 
 We apply Dependency Inversion by introducing the interface `DatabaseQuery`. Our `UserProfiles` object will keep a reference to some implementation of this interface. Our logic will call that, instead of directly calling the real database.
 
-In the code below, we provide a _stub_ (ie pretend) database object and use that. Stubs are explained in detail later.
+In the code below, we provide a _stub_ (i.e. pretend) database object and use that. Stubs are explained in detail later.
 
 We Use Dependency Injection () to inject our stub into the `UserProfiles` object.
 

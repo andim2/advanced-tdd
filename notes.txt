@@ -18,4 +18,4 @@ How many tests? Which are needed?
 When to change tests?
 
 Testing error handling
-Simulating ext system failure eg conn loss
+Simulating ext system failure e.g. conn loss

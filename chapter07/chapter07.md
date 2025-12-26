@@ -169,7 +169,7 @@ Non determinism in either the test harness or the production code will cause a d
 Common causes are:
 
 - Random number generators
-- System clock (ie the time now)
+- System clock (i.e. the time now)
 - External systems with memory - databases, web services and more
 - Data races - failures to synchronise concurrent programs correctly
 - Selenium of old, which has the world's flakiest browser driver

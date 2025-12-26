@@ -363,7 +363,7 @@ Software development is fun!
 Review your test code and production code from the previous chapter - to Place a ship on an empty grid.
 
 - Can you improve any names to clarify them?
-- Are there any refactoring steps (eg introduce explaining variable) that would clarify the test?
+- Are there any refactoring steps (e.g. introduce explaining variable) that would clarify the test?
 - Is there any unnecessary complexity in the production code you can remove?
 - Is there untested behaviour in the code? If so, remove it
 

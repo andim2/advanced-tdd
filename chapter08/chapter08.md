@@ -201,7 +201,7 @@ We need coupling. Whenever we call a function, the code doing the calling is cou
 
 Examples of coupling:
 
-- Repeated magic numbers in code, eg "99" meaning maximum 99 items
+- Repeated magic numbers in code, e.g. "99" meaning maximum 99 items
 - SQL database query strings in the application; couple to a specific database
 - API parameters in a web service
 
